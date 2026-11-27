@@ -2,6 +2,8 @@
 
 **Interpretable machine learning for identifying senescent cells in single-cell RNA data.**
 
+![SenLearner workflow](docs/senlearner_overview.svg)
+
 Senescent cells are rare, differ from one cell type to the next, and no single marker identifies them reliably. SenLearner is a two-step framework: it derives training labels from a senescence gene signature, then learns a classifier that gives **every cell** a calibrated senescence probability, along with the genes behind each call. It runs separately in each cell type, so senescence is learned in context.
 
 SenLearner was developed for, and used in, the study of cellular senescence in the aging mouse liver:
@@ -41,6 +43,8 @@ SenLearner was developed for, and used in, the study of cellular senescence in t
 
 The default classifier, `LR_L1_moderate`, was selected from a comparison of random forest, gradient boosting, XGBoost and logistic regression variants with stratified 5-fold cross-validation:
 
+<p align="center"><img src="docs/model_selection.png" alt="Model comparison: logistic regression, XGBoost and random forest with hyperparameter tuning" width="380"></p>
+
 ```python
 LogisticRegression(penalty="l1", C=0.5, solver="saga",
                    class_weight="balanced", max_iter=2500)
@@ -53,8 +57,8 @@ The L1 penalty keeps the model sparse and readable: each non-zero coefficient is
 ## Installation
 
 ```bash
-git clone https://github.com/sainathmamde/SenLearner.git
-cd SenLearner
+git clone https://github.com/sainathmamde/senlearner.git
+cd senlearner
 pip install -e .            # add [xgboost] for the full model comparison
 ```
 
