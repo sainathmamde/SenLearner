@@ -52,6 +52,15 @@ LogisticRegression(penalty="l1", C=0.5, solver="saga",
 
 The L1 penalty keeps the model sparse and readable: each non-zero coefficient is a gene the model relies on.
 
+### Performance in the aging mouse liver
+
+Stratified 5-fold cross-validation of `LR_L1_moderate` in each of seven liver cell types (one dot per fold):
+
+![5-fold cross-validation across liver cell types](docs/cv_performance_liver.png)
+
+ROC-AUC was at least 0.98 in every fold of every cell type, and close to 1.0 for hepatocytes, hepatic stellate cells and endothelial cells. Precision and recall were lowest for cholangiocytes, T cells and B cells, where F1 medians fell to roughly 0.80–0.92.
+
+
 ---
 
 ## Installation
