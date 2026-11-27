@@ -1,0 +1,5 @@
+__pycache__/
+*.egg-info/
+.pytest_cache/
+*.h5ad
+.ipynb_checkpoints/

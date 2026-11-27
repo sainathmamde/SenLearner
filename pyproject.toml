@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "senlearner"
+version = "0.1.0"
+description = "Interpretable machine learning for identifying senescent cells in single-cell RNA data"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Sainath Mamde" }]
+requires-python = ">=3.9"
+dependencies = [
+  "numpy",
+  "pandas",
+  "scikit-learn>=1.2",
+  "scanpy>=1.9",
+  "anndata",
+  "shap>=0.42",
+]
+
+[project.optional-dependencies]
+xgboost = ["xgboost"]
+dev = ["pytest", "xgboost"]
+
+[project.urls]
+Homepage = "https://sainathmamde.github.io"
+Paper = "https://doi.org/10.64898/2026.11.18.767706"
+
+[tool.setuptools]
+packages = ["senlearner"]
