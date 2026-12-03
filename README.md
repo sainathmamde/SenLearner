@@ -135,6 +135,12 @@ The classifier is not limited to the seed list: in the liver, SenLearner probabi
 
 ---
 
+## Run it with AI agents
+
+[scOmicsAgent](https://github.com/sainathmamde/scagent) can run SenLearner as a multi-agent workflow (`mode="senescence"`): LLM agents choose the labelling settings for each cell type, train and explain the models, and accept the calls only after independent validation. That validation covers age association, SASP genes outside the signature, spread across samples, QC confounding and proliferation. Cross-validated ROC-AUC is never used as validation, because the training labels come from the signature itself.
+
+---
+
 ## Repository layout
 
 ```
